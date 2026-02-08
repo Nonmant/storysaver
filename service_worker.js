@@ -1,5 +1,9 @@
-chrome.runtime.onInstalled.addListener(function() {
-  chrome.declarativeContent.onPageChanged.removeRules(undefined, function() {
+chrome.runtime.onInstalled.addListener(() => {
+  // disable the action by default
+  chrome.action.disable();
+
+  // remove existing rules so only ours are applied
+  chrome.declarativeContent.onPageChanged.removeRules(undefined, () => {
     chrome.declarativeContent.onPageChanged.addRules([
       {
         conditions: [
@@ -7,7 +11,11 @@ chrome.runtime.onInstalled.addListener(function() {
             pageUrl: { urlContains: 'vk.com' }
           })
         ],
-        actions: [new chrome.declarativeContent.ShowPageAction()]
+        actions: [
+          chrome.declarativeContent.ShowAction
+            ? new chrome.declarativeContent.ShowAction()
+            : new chrome.declarativeContent.ShowPageAction(),
+        ],
       }
     ]);
   });
