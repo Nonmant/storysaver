@@ -33,16 +33,7 @@ function backgroundListen(message) {
     switch (message.from) {
       case 'content savestories':
         console.log('[storysaver]:','message from content');
-        if (message.popupBody != 'none') {
-          console.log('[storysaver]:','background received non-null popupBody');
-          //alert(message.popupBody);
-          var views = chrome.extension.getViews({ type: 'popup' });
-          for (var i in views) {
-            views[i].document.body.innerHTML = message.popupBody;
-          }
-        } else {
-          console.log('[storysaver]:','no message.popupBody!');
-        }
+        console.warn("ignoring")
         break;
 
       case 'popup savestories':
@@ -50,6 +41,7 @@ function backgroundListen(message) {
         if (message.tabId) sendBackground(message.tabId);
         break;
       default:
+        break;
     }
 }
 

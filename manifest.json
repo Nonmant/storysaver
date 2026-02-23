@@ -5,7 +5,7 @@
   "author": "Anton Bolotskikh",
   "description": "Сохраняйте истории с vk.com. Анонимно.",
   "homepage_url": "https://vk.com/savestories",
-  "version": "0.75",
+  "version": "0.76",
   "icons": {
     "16": "16.png",
     "24": "24.png",
@@ -33,7 +33,13 @@
       "matches": ["*://*.vk.com/*"],
       "js": ["content.js"],
       "css": ["content.css"]
-    }
+    },
+    {
+      "matches": ["*://*.vk.com/*"],
+      "js": ["patch.js"],
+      "run_at": "document_start",
+      "world": "MAIN" 
+  }
   ],
   "action": {
     "default_popup": "popup.html",
