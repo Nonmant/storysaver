@@ -67,7 +67,7 @@ var makeBody=function(){
         var dPerson = document.createElement('div');
         aPerson.title = 'Сохранить все истории пользователя';
 
-        var aPersonImage = story.author.photo.indexOf('http') != -1 ? story.author.photo : 'https://vk.com/images/icons/msg_error.png';
+        var aPersonImage = story.author.photo.indexOf('http') != -1 ? story.author.photo : 'https://vk.ru/images/icons/msg_error.png';
         aPerson.setAttribute('style', 'background-image: url(' + aPersonImage + ');');
 
         var pPerson = document.createElement('span');
@@ -102,8 +102,8 @@ var makeBody=function(){
       }
     }
     var aHome=document.createElement('a');
-    aHome.href='https://vk.com/savestories';
-    aHome.innerText='🏠';
+    aHome.href='https://vk.ru/savestories';
+    aHome.innerText='home';
     aHome.target='_blank';
     popupBody.appendChild(aHome);
     window.postMessage({from:'document savestories', popupBody:popupBody.innerHTML}, '*');

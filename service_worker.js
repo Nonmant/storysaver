@@ -8,7 +8,7 @@ chrome.runtime.onInstalled.addListener(() => {
       {
         conditions: [
           new chrome.declarativeContent.PageStateMatcher({
-            pageUrl: { urlContains: 'vk.com' }
+            pageUrl: { urlMatches: 'vk\\.(com|ru)' }
           })
         ],
         actions: [
