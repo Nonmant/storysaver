@@ -58,3 +58,14 @@ document.onclick = onPopupClick;
 function openSettings() {
   chrome.runtime.openOptionsPage();
 }
+chrome.runtime.onMessage.addListener((message) => {
+  if (message?.from != 'content savestories') {
+    return;
+  }
+  console.log('[storysaver]:','message from content');
+  if (message.popupBody == 'none') {
+    console.warn('[storysaver]:','invalid message', message);
+  }
+  document.body.innerHTML = message.popupBody;
+  console.log('[storysaver]:','set inner html');
+});

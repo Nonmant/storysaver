@@ -1,11 +1,11 @@
 {
-  "manifest_version": 2,
+  "manifest_version": 3,
   "name": "Сохранение историй ВК. Анонимно.",
   "short_name": "Save stories",
   "author": "Anton Bolotskikh",
-  "description": "Сохраняйте истории с vk.com. Анонимно.",
-  "homepage_url": "https://vk.com/savestories",
-  "version": "0.74",
+  "description": "Сохраняйте истории с vk.ru. Анонимно.",
+  "homepage_url": "https://vk.ru/savestories",
+  "version": "0.77",
   "icons": {
     "16": "16.png",
     "24": "24.png",
@@ -18,34 +18,60 @@
   "permissions": [
     "downloads",
     "tabs",
-    "*://*.vk.com/*",
-    "*://*.userapi.com/*",
     "storage"
   ],
+  "host_permissions": [
+    "*://*.vk.com/*",
+    "*://*.vk.ru/*",
+    "*://*.userapi.com/*",
+    "*://*.userapi.ru/*"
+  ],
   "background": {
-    "scripts": ["background.js"]
+    "scripts": ["service_worker.js"],
+    "service_worker": "service_worker.js",
+    "type": "module"
   },
   "content_scripts": [
     {
-      "matches": ["*://*.vk.com/*"],
+      "matches": [
+        "*://*.vk.com/*",
+        "*://*.vk.ru/*"
+      ],
       "js": ["content.js"],
       "css": ["content.css"]
+    },
+    {
+      "matches": [
+        "*://*.vk.com/*",
+        "*://*.vk.ru/*"
+      ],
+      "js": ["patch.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
-  "page_action": {
+  "action": {
     "default_popup": "popup.html",
     "default_title": "Нажмите для анонимного сохранения",
     "default_icon": {
       "16": "16.png",
       "24": "24.png",
       "32": "32.png",
-      "49": "49.png",
-      "48": "48.png"
+      "48": "48.png",
+      "49": "49.png"
     }
   },
   "options_ui": {
     "page": "options.html",
-    "chrome_style": false,
     "open_in_tab": true
-  }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content_make_body.js"],
+      "matches": [
+        "*://*.vk.com/*",
+        "*://*.vk.ru/*"
+      ]
+    }
+  ]
 }
