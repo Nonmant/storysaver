@@ -1,0 +1,11 @@
+{
+  "permissions": [
+    "downloads",
+    "declarativeContent",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permissions": [
+    "downloads",
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "scripts": ["service_worker.js"],
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{2f10e122-5c4d-47b2-aee3-39b97cad45a2}",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

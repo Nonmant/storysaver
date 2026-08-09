@@ -6,14 +6,6 @@
   "description": "Сохраняйте истории с vk.ru. Анонимно.",
   "homepage_url": "https://vk.ru/savestories",
   "version": "0.77",
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "{2f10e122-5c4d-47b2-aee3-39b97cad45a2}",
-      "data_collection_permissions": {
-        "required": ["none"]
-      }
-    }
-  },
   "icons": {
     "16": "16.png",
     "24": "24.png",
@@ -23,22 +15,12 @@
     "256": "256.png",
     "512": "512.png"
   },
-  "permissions": [
-    "downloads",
-    "tabs",
-    "storage"
-  ],
   "host_permissions": [
     "*://*.vk.com/*",
     "*://*.vk.ru/*",
     "*://*.userapi.com/*",
     "*://*.userapi.ru/*"
   ],
-  "background": {
-    "scripts": ["service_worker.js"],
-    "service_worker": "service_worker.js",
-    "type": "module"
-  },
   "content_scripts": [
     {
       "matches": [
